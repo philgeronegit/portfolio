@@ -10,9 +10,11 @@ import git from "./tech/git.png";
 import html from "./tech/html.png";
 import javascript from "./tech/javascript.png";
 import nodejs from "./tech/nodejs.png";
+import qt from "./tech/qt.png";
 import reactjs from "./tech/reactjs.png";
 import tailwind from "./tech/tailwind.png";
 import threejs from "./tech/threejs.svg";
+import vue from "./tech/vue.png";
 
 import afpa from "./afpa.png";
 import demo from "./demo.png";
@@ -49,6 +51,7 @@ export {
   nodejs,
   oop,
   portfolio,
+  qt,
   reactjs,
   sql,
   starTrek,
@@ -56,4 +59,5 @@ export {
   stoicApp,
   tailwind,
   threejs,
+  vue,
 };

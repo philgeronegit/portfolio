@@ -12,6 +12,7 @@ import {
   minesweeper,
   nodejs,
   portfolio,
+  qt,
   reactjs,
   sql,
   starTrek,
@@ -19,6 +20,7 @@ import {
   stoicApp,
   tailwind,
   threejs,
+  vue,
 } from "../assets";
 
 export const EMAIL = "gerhardt.philippe@gmail.com";
@@ -60,12 +62,20 @@ const technologies = [
     icon: reactjs,
   },
   {
+    name: "Vue JS",
+    icon: vue,
+  },
+  {
     name: "Tailwind CSS",
     icon: tailwind,
   },
   {
     name: "Node JS",
     icon: nodejs,
+  },
+  {
+    name: "QT",
+    icon: qt,
   },
   {
     name: "Docker",
@@ -158,7 +168,7 @@ export const webProject = [
     ],
     image: portfolio,
     source_link: "https://philgeronegit.github.io/",
-    source_code_link: "https://github.com//3d-react-portfolio",
+    source_code_link: "https://github.com/philgeronegit/portfolio",
   },
   {
     name: "Star trek",
