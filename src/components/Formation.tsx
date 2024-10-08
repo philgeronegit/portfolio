@@ -7,9 +7,9 @@ import SectionWrapper from "./SectionWrapper";
 
 const Formation = () => {
   return (
-    <div className="bg-gray-800 dark:bg-cyan rounded-[20px]">
+    <div className="rounded-[20px] bg-gray-800 dark:bg-cyan">
       <div
-        className={`bg-gray-900 dark:bg-violet rounded-2xl ${styles.padding} min-h-[300px]`}
+        className={`rounded-2xl bg-gray-900 dark:bg-violet ${styles.padding} min-h-[300px]`}
       >
         <motion.div variants={textVariant()}>
           <h2 className={styles.sectionHeadText}>Formation</h2>

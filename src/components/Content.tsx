@@ -17,7 +17,7 @@ const Link = ({ href, children, onClick, activeNav }: LinkProps) => {
     <a
       href={href}
       onClick={onClick}
-      className={cn("flex p-4 text-lg bg-transparent hover:text-cyan-400", {
+      className={cn("hover:text-cyan-400 flex bg-transparent p-4 text-lg", {
         "text-gray-400": activeNav === href,
       })}
     >
@@ -37,7 +37,7 @@ const links = [
 const Content = () => {
   const [activeNav, setActiveNav] = useState("#");
   return (
-    <div className="fixed left-2/4 bottom-2 flex bg-davys-gray/60 dark:bg-davys-gray/50 backdrop-blur-lg gap-3 w-max rounded-3xl py-0 px-2 z-50 -translate-x-1/2">
+    <div className="fixed bottom-2 left-2/4 z-50 flex w-max -translate-x-1/2 gap-3 rounded-3xl bg-davys-gray/60 px-2 py-0 backdrop-blur-lg dark:bg-davys-gray/50">
       {links.map((link, index) => (
         <Tooltip key={index} content={link.text} placement="top">
           <Link

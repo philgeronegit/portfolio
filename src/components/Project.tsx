@@ -19,7 +19,7 @@ function Button({ title, active, setSelected, id }: ButtonProps) {
     "cursor-pointer overflow-hidden text-sm my-6 p-2 font-bold rounded-lg hover:opacity-90 hover:text-white";
   return (
     <li
-      className={cn(baseClasses, { "text-white bg-[#398485]": active })}
+      className={cn(baseClasses, { "bg-[#398485] text-white": active })}
       onClick={() => setSelected(id)}
     >
       {title}
@@ -62,7 +62,7 @@ const Project = () => {
         initial={{ opacity: 0, transform: "translateY(50px)" }}
         whileInView={{ opacity: 1, transform: "none" }}
         variants={textVariant()}
-        className={`bg-gray-900 dark:bg-tertiary mt-4 rounded-2xl ${styles.padding}`}
+        className={`mt-4 rounded-2xl bg-gray-900 dark:bg-tertiary ${styles.padding}`}
       >
         <h2 className={styles.sectionHeadText}>Projets</h2>
       </motion.div>
@@ -71,7 +71,7 @@ const Project = () => {
         <motion.p
           whileInView={{ opacity: 1, transform: "none" }}
           variants={fadeIn("", "", 0.1, 1)}
-          className="mt-3 text-secondary text-[17px] leading-[30px]"
+          className="mt-3 text-[17px] leading-[30px] text-secondary"
         >
           <ul className="flex flex-row gap-5">
             {list.map((item) => (

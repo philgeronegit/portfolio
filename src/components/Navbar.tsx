@@ -35,14 +35,14 @@ const Navbar = ({ isDarkMode, setDarkMode }: NavBarProps) => {
     <nav
       className={cn(
         styles.paddingX,
-        "w-full flex items-center py-3 fixed top-0 z-20",
+        "fixed top-0 z-20 flex w-full items-center py-3",
         {
-          "bg-davys-gray dark:bg-tertiary ": scrolled,
+          "bg-davys-gray dark:bg-tertiary": scrolled,
           "bg-transparent": !scrolled,
         },
       )}
     >
-      <div className="w-full flex justify-between items-center max-w-7xl mx-auto">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between">
         <Link
           to="/"
           className="flex items-center gap-2"
@@ -51,8 +51,8 @@ const Navbar = ({ isDarkMode, setDarkMode }: NavBarProps) => {
             window.scrollTo(0, 0);
           }}
         >
-          <img src={logo} alt="logo" className="w-5 h-5 object-contain" />
-          <p className="sm:block text-cadet-graydark:text-white text-[18px] font-bold cursor-pointer flex ">
+          <img src={logo} alt="logo" className="size-5 object-contain" />
+          <p className="text-cadet-graydark:text-white flex cursor-pointer text-[18px] font-bold sm:block">
             philippe.gerhardt
           </p>
         </Link>

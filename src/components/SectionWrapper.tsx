@@ -10,9 +10,9 @@ const SectionWrapper = (Component: React.FC, idName: string) =>
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.25 }}
-        className={`${styles.padding} max-w-7xl mx-auto relative z-0`}
+        className={`${styles.padding} relative z-0 mx-auto max-w-7xl`}
       >
-        <span className="mt-24 pb-12 block" id={idName}>
+        <span className="mt-24 block pb-12" id={idName}>
           &nbsp;
         </span>
 
