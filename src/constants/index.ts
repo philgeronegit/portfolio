@@ -9,8 +9,10 @@ import {
   html,
   ibm,
   javascript,
+  memory,
   minesweeper,
   nodejs,
+  php,
   portfolio,
   qt,
   reactjs,
@@ -90,20 +92,51 @@ const technologies = [
     icon: git,
   },
   {
+    name: "PHP",
+    icon: php,
+  },
+  {
     name: "MySql",
     icon: "https://img.icons8.com/color/480/000000/mysql-logo.png",
   },
 ];
 
-export type projectType = "web" | "python";
+export type projectType = "web" | "php" | "python";
 const list = [
   {
     id: "web",
     title: "Web Dev",
   },
   {
+    id: "php",
+    title: "PHP",
+  },
+  {
     id: "python",
     title: "Python",
+  },
+];
+
+export const phpProject = [
+  {
+    name: "MVC : Système de gestion de prise de notes",
+    description:
+      "Backend PHP orienté objet utilisant le modèle MVC pour gérer des notes avec des commentaires et des tags.",
+    tags: [
+      {
+        name: "PHP",
+        color: blue_text_gradient,
+      },
+      {
+        name: "MVC",
+        color: green_text_gradient,
+      },
+      {
+        name: "MySql",
+        color: pink_text_gradient,
+      },
+    ],
+    image: php,
   },
 ];
 
@@ -147,6 +180,28 @@ export const webProject = [
     ],
     image: anasen,
     source_link: "https://app.airsaas.io/fr/produit/anasen",
+  },
+  {
+    name: "Application web Memory",
+    description:
+      "Site web utilisant React et qui permet de prendre des notes de façon collaborative.",
+    tags: [
+      {
+        name: "Shadcn UI",
+        color: blue_text_gradient,
+      },
+      {
+        name: "Next.js",
+        color: green_text_gradient,
+      },
+      {
+        name: "React",
+        color: pink_text_gradient,
+      },
+    ],
+    image: memory,
+    source_link: "https://gerhardt.needemand.com/memory-app",
+    source_code_link: "https://github.com/philgeronegit/memory",
   },
   {
     name: "Portfolio React 3D",
@@ -281,7 +336,7 @@ const educations = [
     degree: "Concepteur développeur d'applications",
     branch: "IA",
     name: "IBM académie",
-    year: "(2024 - 2025)",
+    year: "(2024 - 2026)",
     image: ibm,
   },
   {
