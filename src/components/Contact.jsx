@@ -3,10 +3,26 @@ import { motion } from "framer-motion";
 import { useRef, useState } from "react";
 import { HiOutlineExclamationCircle } from "react-icons/hi";
 import { MdEmail } from "react-icons/md";
+import { z } from "zod";
 import { EMAIL } from "../constants";
 import { styles } from "../styles";
 import { fadeIn } from "../utils/motion";
 import SectionWrapper from "./SectionWrapper";
+
+const contactFormSchema = z.object({
+  name: z
+    .string()
+    .min(2, "Le nom doit contenir au moins 2 caractères")
+    .max(50, "Le nom ne peut pas dépasser 50 caractères")
+    .regex(/^[a-zA-ZÀ-ÿ\s'-]+$/, "Le nom contient des caractères invalides"),
+  email: z
+    .email("Veuillez entrer une adresse email valide")
+    .min(1, "L'email est requis"),
+  message: z
+    .string()
+    .min(10, "Le message doit contenir au moins 10 caractères")
+    .max(1000, "Le message ne peut pas dépasser 1000 caractères"),
+});
 
 const initialModalState = {
   alert: false,
@@ -21,6 +37,7 @@ const initialFormState = {
 const Contact = () => {
   const formRef = useRef();
   const [form, setForm] = useState(initialFormState);
+  const [errors, setErrors] = useState({});
 
   const [loading, setLoading] = useState(false);
   const [modal, setModal] = useState(initialModalState);
@@ -33,10 +50,35 @@ const Contact = () => {
       ...form,
       [name]: value,
     });
+
+    // Clear error for this field when user starts typing
+    if (errors[name]) {
+      setErrors({
+        ...errors,
+        [name]: undefined,
+      });
+    }
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    // Validate form data
+    const validationResult = contactFormSchema.safeParse(form);
+    console.log('🚀 ~ handleSubmit ~ validationResult:', validationResult);
+
+    if (!validationResult.success) {
+      // Extract and set validation errors
+      const formattedErrors = {};
+      validationResult.error.issues.forEach((error) => {
+        formattedErrors[error.path[0]] = error.message;
+      });
+      setErrors(formattedErrors);
+      return;
+    }
+
+    // Clear errors and proceed with submission
+    setErrors({});
     setLoading(true);
 
     const name = form.name;
@@ -147,8 +189,13 @@ const Contact = () => {
               value={form.name}
               onChange={handleChange}
               placeholder="Quel est votre nom ?"
-              className="rounded-lg border-none bg-davys-gray p-3 font-medium text-white placeholder:text-secondary dark:bg-tertiary"
+              className={`rounded-lg border-none bg-davys-gray p-3 font-medium text-white placeholder:text-secondary dark:bg-tertiary ${
+                errors.name ? "ring-2 ring-red-500" : ""
+              }`}
             />
+            {errors.name && (
+              <span className="mt-1 text-sm text-red-500">{errors.name}</span>
+            )}
           </label>
           <label className="flex flex-col">
             <span className="mb-3 font-medium text-white">Votre email</span>
@@ -158,8 +205,13 @@ const Contact = () => {
               value={form.email}
               onChange={handleChange}
               placeholder="Quel est votre email ?"
-              className="rounded-lg border-none bg-davys-gray p-3 font-medium text-white placeholder:text-secondary dark:bg-tertiary"
+              className={`rounded-lg border-none bg-davys-gray p-3 font-medium text-white placeholder:text-secondary dark:bg-tertiary ${
+                errors.email ? "ring-2 ring-red-500" : ""
+              }`}
             />
+            {errors.email && (
+              <span className="mt-1 text-sm text-red-500">{errors.email}</span>
+            )}
           </label>
           <label className="flex flex-col">
             <span className="mb-3 font-medium text-white">Votre message</span>
@@ -169,8 +221,15 @@ const Contact = () => {
               value={form.message}
               onChange={handleChange}
               placeholder="Qu'est ce que vous voulez dire ?"
-              className="rounded-lg border-none bg-davys-gray p-3 font-medium text-white placeholder:text-secondary dark:bg-tertiary"
+              className={`rounded-lg border-none bg-davys-gray p-3 font-medium text-white placeholder:text-secondary dark:bg-tertiary ${
+                errors.message ? "ring-2 ring-red-500" : ""
+              }`}
             />
+            {errors.message && (
+              <span className="mt-1 text-sm text-red-500">
+                {errors.message}
+              </span>
+            )}
           </label>
 
           <Button

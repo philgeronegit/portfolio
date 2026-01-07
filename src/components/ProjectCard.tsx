@@ -35,60 +35,60 @@ const ProjectCard = ({
         tiltMaxAngleY={10}
         scale={1.1}
         transitionSpeed={450}
-        className="h-[400px] bg-gray-700 dark:bg-cyan p-5 rounded-2xl sm:w-[330px] w-full"
+        className="h-[400px] w-full rounded-2xl bg-gray-700 p-5 sm:w-[330px] dark:bg-cyan"
       >
-        <div className="Box1 relative w-full h-[180px]">
+        <div className="Box1 relative h-[180px] w-full">
           <img
             src={image}
             alt="project_image"
-            className="image w-full h-full object-cover rounded-2xl"
+            className="image size-full rounded-2xl object-cover"
           />
 
           <div
-            className="absolute inset-0 flex justify-center card-img_hover"
+            className="absolute inset-0 flex justify-center"
             style={{ alignItems: "center" }}
           >
-            <h3 className="text-black font-bold text-[16px]">{name}</h3>
+            <h3 className="text-[16px] font-bold text-black">{name}</h3>
           </div>
 
-          <div className="title absolute inset-0 flex justify-end card-img_hover">
+          <div className="title absolute inset-0 flex justify-end">
             {source_link && (
               <div
                 onClick={() => window.open(source_link, "_blank")}
-                className="bg-gradient-to-r from-[#434343] to-[#000000] w-10 h-10 m-2 rounded-full flex justify-center items-center cursor-pointer"
+                className="m-2 flex size-10 cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#434343] to-[#000000]"
               >
                 <img
                   src={demo}
                   alt="source code"
-                  className="w-1/2 h-1/2 object-contain"
+                  className="size-1/2 object-contain"
                 />
               </div>
             )}
             {source_code_link && (
               <div
                 onClick={() => window.open(source_code_link, "_blank")}
-                className="bg-gradient-to-r from-[#434343] to-[#000000] w-10 h-10 m-2 rounded-full flex justify-center items-center cursor-pointer"
+                className="m-2 flex size-10 cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#434343] to-[#000000]"
               >
                 <img
                   src={github}
                   alt="source code"
-                  className="w-1/2 h-1/2 object-contain"
+                  className="size-1/2 object-contain"
                 />
               </div>
             )}
           </div>
         </div>
 
-        <div className="content mt-5">
+        <div className="mt-5">
           <p
-            className="mt-2 text-secondary text-[14px]"
+            className="mt-2 text-[14px] text-secondary"
             style={{ textAlign: "justify" }}
           >
             {description}
           </p>
         </div>
 
-        <div className="content mt-4 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap gap-2">
           {tags.map((tag) => (
             <p
               key={`${name}-${tag.name}`}

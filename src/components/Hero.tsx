@@ -1,7 +1,6 @@
 import { AiOutlineGithub } from "react-icons/ai";
 import { ImLinkedin } from "react-icons/im";
 import { styles } from "../styles";
-import { GalaxyCanvas } from "./canvas";
 
 const icons = [
   {
@@ -48,9 +47,9 @@ const Hero = () => {
         </div>
       </div>
 
-      <div className="relative -top-1/4 left-40 h-4/5">
+      {/* <div className="relative -top-1/4 left-40 h-4/5">
         <GalaxyCanvas />
-      </div>
+      </div> */}
     </section>
   );
 };

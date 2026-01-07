@@ -9,10 +9,14 @@ import docker from "./tech/docker.png";
 import git from "./tech/git.png";
 import html from "./tech/html.png";
 import javascript from "./tech/javascript.png";
+import mysql from "./tech/mysql.png";
 import nodejs from "./tech/nodejs.png";
+import php from "./tech/PHP.png";
+import qt from "./tech/qt.png";
 import reactjs from "./tech/reactjs.png";
 import tailwind from "./tech/tailwind.png";
 import threejs from "./tech/threejs.svg";
+import vue from "./tech/vue.png";
 
 import afpa from "./afpa.png";
 import demo from "./demo.png";
@@ -20,6 +24,7 @@ import github from "./github.png";
 
 import anasen from "./project/anasen.png";
 import mini from "./project/library.png";
+import memory from "./project/memory.png";
 import minesweeper from "./project/minesweeper.png";
 import oop from "./project/oop.png";
 import portfolio from "./project/portfolio.png";
@@ -43,12 +48,13 @@ export {
   html,
   ibm,
   javascript,
-  logo,
+  logo, memory,
   minesweeper,
   mini,
+  mysql,
   nodejs,
-  oop,
-  portfolio,
+  oop, php, portfolio,
+  qt,
   reactjs,
   sql,
   starTrek,
@@ -56,4 +62,6 @@ export {
   stoicApp,
   tailwind,
   threejs,
+  vue
 };
+

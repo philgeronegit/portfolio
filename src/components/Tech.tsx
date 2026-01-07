@@ -10,7 +10,7 @@ const Tech = () => {
     <>
       <motion.div
         variants={textVariant()}
-        className={`bg-gray-900 dark:bg-tertiary rounded-2xl ${styles.padding}`}
+        className={`rounded-2xl bg-gray-900 dark:bg-tertiary ${styles.padding}`}
       >
         <h2 className={`${styles.sectionHeadText} text-center`}>
           Technologies

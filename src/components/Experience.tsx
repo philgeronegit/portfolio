@@ -15,7 +15,7 @@ const Experience = () => {
     <>
       <motion.div
         variants={textVariant()}
-        className={`bg-gray-900 dark:bg-tertiary mt-10 rounded-2xl ${styles.padding}`}
+        className={`mt-10 rounded-2xl bg-gray-900 dark:bg-tertiary ${styles.padding}`}
       >
         <h2 className={`${styles.sectionHeadText} text-center`}>
           Expérience professionnelle
