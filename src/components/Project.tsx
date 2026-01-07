@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { list, projectType, pythonProject, webProject } from "../constants";
+import { list, phpProject, projectType, pythonProject, webProject } from "../constants";
 import { cn } from "../lib/utils";
 import { styles } from "../styles";
 import { fadeIn, textVariant } from "../utils/motion";
@@ -46,6 +46,9 @@ const Project = () => {
     switch (selected) {
       case "web":
         setData(webProject);
+        break;
+      case "php":
+        setData(phpProject);
         break;
       case "python":
         setData(pythonProject);
